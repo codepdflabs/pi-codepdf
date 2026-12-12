@@ -94,6 +94,36 @@ async function callCodePdfMcp(
 
 export default function registerCodePdfExtension(pi: PiExtensionApi): void {
   pi.registerTool({
+    name: 'codepdf_discover',
+    label: 'CodePDF Discover Templates',
+    description:
+      'Discover Templates: Search CodePDF’s 100 built-in production PDF templates by use case, natural-language query, category, or exact slug before building from scratch. Pass a matching templateSlug into codepdf_create.',
+    parameters: {
+      type: 'object',
+      properties: {
+        query: {
+          type: 'string',
+          description: 'Natural-language use case or keywords (e.g., "commercial invoice", "medical consent form").',
+        },
+        category: {
+          type: 'string',
+          description: 'Optional category filter (e.g., Business, Finance, Legal, Healthcare, HR, Logistics, Certificates, Forms).',
+        },
+        slug: {
+          type: 'string',
+          description: 'Optional exact template slug to inspect.',
+        },
+        limit: {
+          type: 'number',
+          description: 'Max matching templates to return (1-50, default 10).',
+        },
+      },
+    },
+    execute: async (_toolCallId, params, signal) =>
+      callCodePdfMcp('discover_templates', params, signal),
+  });
+
+  pi.registerTool({
     name: 'codepdf_create',
     label: 'CodePDF Create Template',
     description:
