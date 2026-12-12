@@ -1,0 +1,54 @@
+{
+  "name": "pi-codepdf",
+  "version": "2.0.0",
+  "description": "Pi Coding Agent package for CodePDF: generate multi-page Flexbox PDF templates, compile standalone runnable code across 23 PDF libraries in 8 runtimes, and share zero-knowledge AES-GCM encrypted live PDF previews.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://codepdf.dev/mcp",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/codepdflabs/pi-codepdf.git",
+    "directory": "integrations/packages/pi-codepdf"
+  },
+  "keywords": [
+    "pi-package",
+    "pi",
+    "pdf",
+    "codepdf",
+    "mcp",
+    "react-pdf",
+    "reportlab",
+    "weasyprint",
+    "templates"
+  ],
+  "files": [
+    "extensions",
+    "skills",
+    "prompts",
+    "README.md"
+  ],
+  "pi": {
+    "extensions": [
+      "./extensions/codepdf.ts"
+    ],
+    "skills": [
+      "./skills/codepdf"
+    ],
+    "prompts": [
+      "./prompts/*.md"
+    ],
+    "image": "https://codepdf.dev/hero-code-to-pdf.png"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "@earendil-works/pi-ai": "*"
+  },
+  "peerDependenciesMeta": {
+    "@earendil-works/pi-coding-agent": {
+      "optional": true
+    },
+    "@earendil-works/pi-ai": {
+      "optional": true
+    }
+  }
+}
