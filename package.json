@@ -7,7 +7,7 @@
   "homepage": "https://codepdf.dev/mcp",
   "repository": {
     "type": "git",
-    "url": "https://github.com/codepdflabs/pi-codepdf.git"
+    "url": "git+https://github.com/codepdflabs/pi-codepdf.git"
   },
   "keywords": [
     "pi-package",
